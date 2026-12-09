@@ -4,13 +4,13 @@ function M.setup()
   return { ---@type LazyPluginSpec
     "obsidian-nvim/obsidian.nvim",
     version = "*", -- use latest release, remove to use latest commit
+    ft = "markdown",
+    cmd = "Obsidian",
     config = M.config,
   }
 end
 
 function M.config()
-  vim.opt.conceallevel = 1
-
   require("obsidian").setup({
     legacy_commands = false,
     notes_subdir = nil,

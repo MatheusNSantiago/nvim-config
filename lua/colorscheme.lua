@@ -506,20 +506,18 @@ hls.ext_marks = {
 
 function M.get_base_highlights() return utils.flatten(hls) end
 
+--- Junta o `highlights` dos módulos de plugin já carregados pelo plugins.lua.
+--- Plugin desativado (comentado no plugins.lua) não contribui.
 function M.get_plugin_highlights()
 	local all_hls = {}
-	local plugin_files = vim.fn.glob(vim.fn.stdpath('config') .. '/lua/plugins' .. '/**/*.lua', true, true)
+	local modules = vim.tbl_filter(function(name) return name:match('^plugins%.') end, vim.tbl_keys(package.loaded))
+	table.sort(modules) -- ordem estável quando dois módulos definem o mesmo grupo
 
-	for _, file in ipairs(plugin_files) do
-		local is_installed, plugin = pcall(require, file:match('/(plugins/.*).lua'):gsub('/', '.'))
-
-		if is_installed then
-			if type(plugin) == 'table' then
-				if plugin.highlights then -- plugin has highlights
-					for group, highlight in pairs(plugin.highlights) do
-						all_hls[group] = highlight
-					end
-				end
+	for _, name in ipairs(modules) do
+		local plugin = package.loaded[name]
+		if type(plugin) == 'table' and plugin.highlights then
+			for group, highlight in pairs(plugin.highlights) do
+				all_hls[group] = highlight
 			end
 		end
 	end

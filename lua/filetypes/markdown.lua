@@ -23,4 +23,7 @@ return {
 		shiftwidth = 3,
 		softtabstop = 3,
 	},
+	opt = {
+		conceallevel = 1, -- a UI do obsidian.nvim (checkbox, links) exige >= 1
+	},
 }

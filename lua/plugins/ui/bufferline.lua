@@ -3,7 +3,7 @@ local M = {}
 function M.setup()
   return {
     'akinsho/bufferline.nvim',
-    event = 'VeryLazy',
+    lazy = false, -- no primeiro frame; com VeryLazy a barra surgia ~400ms depois do arquivo
     config = M.config,
   }
 end
