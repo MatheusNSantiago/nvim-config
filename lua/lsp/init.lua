@@ -6,8 +6,9 @@ M.servers = {
 	'html',
 	-- 'angularls@17.0.0',
 	-- 'jdtls', -- gerenciado pelo nvim-jdtls (lua/plugins/dev/java.lua)
-	'tailwindcss',
+	-- 'tailwindcss',
 	'ts_ls',
+	'oxlint',
 	'jsonls',
 	'yamlls',
 	'dockerls',
