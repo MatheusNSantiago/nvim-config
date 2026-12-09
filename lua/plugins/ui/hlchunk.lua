@@ -1,10 +1,11 @@
 local M = {}
 
 function M.setup()
-	return {
+    return { ---@type LazyPluginSpec
 		'shellRaining/hlchunk.nvim',
 		event = { 'BufReadPre', 'BufNewFile' },
 		config = M.config,
+    enabled= not U.is_wsl(),
 	}
 end
 
@@ -44,7 +45,6 @@ function M.config()
 			style = { '#3b4261' },
 			exclude_filetypes = {
 				text = true,
-				cobol = true,
 				markdown = true,
         cobol=true,
 			},
