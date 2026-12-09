@@ -18,6 +18,11 @@ function M.setup()
 				function() require('fff').find_files() end,
 				desc = 'FFFind files',
 			},
+      {
+        '<leader>sg',
+				function() require('fff').live_grep() end,
+        desc = '[S]earch by [G]rep',
+      },
 		},
 	}
 end
@@ -29,7 +34,7 @@ function M.config()
 		title = 'File Picker',
 		max_results = 100,
 		max_threads = 4,
-		lazy_sync = true, -- set to false if you want file indexing to start on open
+		lazy_sync = false, -- set to false if you want file indexing to start on open
 		layout = {
 			height = 0.8,
 			width = 0.8,
@@ -38,8 +43,8 @@ function M.config()
 			preview_size = 0.5,
 		},
 		preview = {
-			enabled = true,
-			max_size = 10 * 1024 * 1024, -- Do not try to read files larger than 10MB
+			enabled = false,
+			max_size = 0.5 * 1024 * 1024, -- Do not try to read files larger than 500kb
 			chunk_size = 8192, -- Bytes per chunk for dynamic loading (8kb - fits ~100-200 lines)
 			binary_file_threshold = 0, -- amount of bytes to scan for binary content (set 0 to disable)
 			imagemagick_info_format_str = '%m: %wx%h, %[colorspace], %q-bit',

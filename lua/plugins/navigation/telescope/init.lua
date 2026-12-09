@@ -20,11 +20,11 @@ function M.setup()
       --  ╭──────────────────────────────────────────────────────────╮
       --  │                         Builtin                          │
       --  ╰──────────────────────────────────────────────────────────╯
-      {
-        '<leader>sg',
-        function() require('telescope').extensions.egrepify.egrepify() end,
-        desc = '[S]earch by [G]rep',
-      },
+      -- {
+      --   '<leader>sg',
+      --   function() require('telescope').extensions.egrepify.egrepify() end,
+      --   desc = '[S]earch by [G]rep',
+      -- },
 
       -- Procurar palavra (buffer)
       {
