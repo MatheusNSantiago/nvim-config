@@ -139,6 +139,30 @@ function M.setup()
 		vim.lsp.config[server] = vim.tbl_deep_extend('keep', config, vim.lsp.config[server] or {})
 	end
 
+	-- angularls e tailwindcss não estão em M.servers, mas sobem pelo
+	-- automatic_enable do mason-lspconfig em todo buffer TS. Por padrão o
+	-- angularls sobe mesmo sem angular.json e o tailwindcss usa `.git` como
+	-- raiz; num projeto sem eles, o ngserver sozinho custava ~700MB e
+	-- dobrava o tempo até o tsserver ficar pronto.
+	vim.lsp.config('angularls', { workspace_required = true })
+	vim.lsp.config('tailwindcss', {
+		root_dir = function(bufnr, on_dir)
+			local fname = vim.api.nvim_buf_get_name(bufnr)
+			local markers = require('lspconfig.util').insert_package_json({
+				'tailwind.config.js',
+				'tailwind.config.cjs',
+				'tailwind.config.mjs',
+				'tailwind.config.ts',
+				'postcss.config.js',
+				'postcss.config.cjs',
+				'postcss.config.mjs',
+				'postcss.config.ts',
+			}, 'tailwindcss', fname) -- package.json com tailwindcss cobre o v4, que não tem config
+			local found = vim.fs.find(markers, { path = fname, upward = true })[1]
+			if found then on_dir(vim.fs.dirname(found)) end
+		end,
+	})
+
 	-- Diagnosticos
 	vim.diagnostic.config({
 		-- virtual_text = false,
