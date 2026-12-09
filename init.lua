@@ -10,11 +10,6 @@ require('lsp').setup()
 require('filetypes')
 require('keymappings')
 
---  ╾──────────────────────────────────────────────────────────────────────────────────────────────────╼
--- Auto-reload para Claude Code
---  ╾──────────────────────────────────────────────────────────────────────────────────────────────────╼
-
-require('plugins.custom.hotreload').setup()
 
 if utils.was_nvim_opened_to_directory() then
   require('utils.directory-watcher').setup({ path = vim.fn.getcwd() })

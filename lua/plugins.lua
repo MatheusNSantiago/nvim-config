@@ -72,7 +72,6 @@ local plugins = Array({
 	setup('edit.stay-in-place'), -- mantém a posição do mouse ao indentar
 	setup('edit.comment'), -- "gcc" to comment visual regions/lines
 	setup('edit.comment-box'), -- comment box
-	setup('edit.prettier'),
 	setup('edit.nvim-ufo'), -- folding
 	-- setup('edit.template-string'), -- muda pra template-string automaticamente
 
@@ -210,7 +209,7 @@ local plugins = Array({
 	--  │                          Custom                          │
 	--  ╰──────────────────────────────────────────────────────────╯
 
-	setup('custom.hotreload'), --  Auto-reload de buffers quando arquivos mudarem no disco
+	-- setup('custom.hotreload'), --  Auto-reload de buffers quando arquivos mudarem no disco
 	setup('custom.last-place'), --  Lembrar a última posição do cursor
 	setup('custom.nvim-cobol'),
 
