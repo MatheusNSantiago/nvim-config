@@ -209,7 +209,6 @@ local plugins = Array({
 	--  │                          Custom                          │
 	--  ╰──────────────────────────────────────────────────────────╯
 
-	-- setup('custom.hotreload'), --  Auto-reload de buffers quando arquivos mudarem no disco
 	setup('custom.last-place'), --  Lembrar a última posição do cursor
 	setup('custom.nvim-cobol'),
 
