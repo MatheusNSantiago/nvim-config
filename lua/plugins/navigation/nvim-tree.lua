@@ -129,7 +129,7 @@ M.config = function()
 			keymap('a', api.fs.create, 'Create')
 			keymap('D', api.fs.remove, 'Delete')
 			keymap('d', function()
-				if U.is_wsl then
+				if U.is_wsl() then
 					api.fs.remove()
 				else
 					api.fs.trash()
@@ -589,24 +589,14 @@ function M._get_filetype(path, contents)
 	return filetype
 end
 
+--- Projeto Java = pom.xml na raiz ou até 2 níveis abaixo. Mais fundo é
+--- submódulo (dá pra abrir o nvim nele direto). Glob limitado em vez de
+--- vim.fs.find descendo sem limite, que varria node_modules (~500ms).
 function M._project_has_java()
-	local root = vim.uv.cwd()
-	local found = vim.fs.find('pom.xml', {
-		path = root,
-		upward = false, -- Search downwards into subdirectories
-		limit = 1, -- Stop after first match for performance
-	})
-	if #found == 0 then return false end
-
-	local pom_path = found[1]
-
-	-- calcula quantos níveis de diretórios existem entre o root e o pom.xml
-	local relative_path = vim.fn.fnamemodify(pom_path, ':~:.')
-	local depth = select(2, relative_path:gsub('/', ''))
-
-	-- Heuristica: mais de 2 níveis de diretórios entre o root e o pom.xml significa que é um submódulo e eu posso mt bem ir lá e abrir o nvim no submódulo
-	local is_submodule = depth > 2
-	return not is_submodule
+	for _, pattern in ipairs({ 'pom.xml', '*/pom.xml', '*/*/pom.xml' }) do
+		if vim.fn.glob(pattern) ~= '' then return true end
+	end
+	return false
 end
 
 return M

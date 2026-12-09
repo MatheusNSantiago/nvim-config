@@ -41,7 +41,7 @@ augroup('random_autocommands', {
         and not utils.falsy(vim.bo.filetype)
         and vim.bo.modifiable
         and not vim.tbl_contains(save_excluded, vim.bo.filetype)
-    if can_save then cmd('silent! write ++p') end
+    if can_save then cmd('silent! update ++p') end
   end,
 }, { ---@see repo https://github.com/nvimdev/hlsearch.nvim
   event = 'BufEnter',

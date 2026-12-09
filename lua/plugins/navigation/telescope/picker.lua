@@ -12,14 +12,16 @@ function M.create_picker(opts)
 	local title = opts.title
 	local actions_tbl = opts.actions
 
-	actions_tbl = vim.tbl_filter(function(action)
-		local buffer = vim.api.nvim_get_current_buf()
-		return action.condition and action.condition(buffer, vim.bo[buffer].ft) or true
-	end, actions_tbl)
-
 	M._normalize_handlers(actions_tbl)
 
 	utils.api.keymap({ 'n', 'x' }, keymap, function()
+		-- Condições avaliadas só ao abrir o picker (não a cada BufEnter)
+		local buffer = vim.api.nvim_get_current_buf()
+		local visible_actions = vim.tbl_filter(
+			function(action) return not action.condition or action.condition(buffer, vim.bo[buffer].ft) end,
+			actions_tbl
+		)
+
 		local delay_ms = 0
 
 		-- Caso estaja em modo visual, o nvim precisa de um pouco de mais tempo
@@ -37,7 +39,7 @@ function M.create_picker(opts)
 				.new(require('telescope.themes').get_dropdown({}), {
 					prompt_title = title,
 					finder = require('telescope.finders').new_table({
-						results = actions_tbl,
+						results = visible_actions,
 						entry_maker = M._entry_maker,
 					}),
 					sorter = require('telescope.sorters').get_generic_fuzzy_sorter({}),

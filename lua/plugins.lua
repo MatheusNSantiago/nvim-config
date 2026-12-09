@@ -44,7 +44,7 @@ local plugins = Array({
 	-- setup('ui.nvim-treesitter-context'), -- mostra qual a função/classe tu tá
 	-- setup('ui.stickybuf'), -- Trava abrir buffer dentro de um buffer específo (toggleterm, neotree)
 
-	'sitiom/nvim-numbertoggle', -- automatic relative/absolute line numbers
+	setup('custom.numbertoggle'), -- automatic relative/absolute line numbers
 
 	--  ╭──────────────────────────────────────────────────────────╮
 	--  │                        Navigation                        │

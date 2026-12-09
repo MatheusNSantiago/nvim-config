@@ -68,3 +68,23 @@ opt.wildignore:append('**/.git/*')
 vim.o.updatetime = 200 -- save swap file with 200ms debouncing
 
 vim.opt.clipboard = 'unnamedplus'
+
+-- O PATH do WSL traz os diretórios do Windows (/mnt/c/...) repetidos.
+-- Todo executable() que não acha o binário varre cada um deles via 9P
+-- (~6ms por diretório): remover as duplicatas corta esse custo sem perder
+-- nenhuma ferramenta do Windows (powershell.exe, code, explorer.exe).
+vim.env.PATH = table.concat(vim.list.unique(vim.split(vim.env.PATH, ':', { trimempty = true })), ':')
+
+-- Sem isso, o nvim descobre o provider testando ~12 executáveis
+-- (wl-copy, xsel, win32yank.exe…) que não existem aqui antes de chegar no
+-- tmux: ~1,8s no startup. Fora do tmux continua a detecção padrão.
+if vim.env.TMUX then vim.g.clipboard = 'tmux' end
+
+-- Providers remotos (pynvim, neovim-ruby, neovim-node, Neovim::Ext) não são
+-- usados: nenhum plugin instalado tem rplugin e o pynvim nem está instalado.
+-- O ftplugin de Python consulta has('python3'), o que fazia o nvim testar
+-- ~6 executáveis python3.x (~200ms cada no WSL) ao abrir todo .py.
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_node_provider = 0

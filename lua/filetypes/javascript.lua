@@ -1,4 +1,5 @@
-local is_bb_project = function() return U.is_wsl() and vim.fs.find('gaw-reverse-conf.json', {}) end
+--- Só a raiz do projeto (cwd), onde o handler também lê o package.json
+local is_bb_project = function() return U.is_wsl() and vim.uv.fs_stat('gaw-reverse-conf.json') ~= nil end
 
 return {
   picker = {

@@ -71,12 +71,11 @@ function M._is_large_python_project(bufnr, threshold)
 	local root = vim.fn.getcwd()
 	if _project_size_cache[root] ~= nil then return _project_size_cache[root] end
 
+	-- -prune não entra nos diretórios; -not -path entraria e só filtraria a saída
 	local cmd = 'find '
 		.. vim.fn.shellescape(root)
-		.. ' -name "*.py"'
-		.. ' -not -path "*/.venv/*"'
-		.. ' -not -path "*/__pycache__/*"'
-		.. ' -not -path "*/node_modules/*"'
+		.. ' \\( -name .venv -o -name __pycache__ -o -name node_modules -o -name .git \\) -prune'
+		.. ' -o -name "*.py" -print'
 		.. ' | head -'
 		.. (threshold + 1)
 	local result = vim.fn.systemlist(cmd)
