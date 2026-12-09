@@ -107,7 +107,10 @@ end
 
 ---Checks if the operating system is running on Windows Subsystem for Linux (WSL).
 ---@return boolean: True if running on WSL, false otherwise.
-function M.is_wsl() return fn.system('grep microsoft /proc/version'):len() > 0 end
+function M.is_wsl()
+  vim.g.wsl = vim.g.wsl or fn.system('grep microsoft /proc/version'):len() > 0
+  return vim.g.wsl
+end
 
 function M.is_linux() return not M.is_wsl() end
 
