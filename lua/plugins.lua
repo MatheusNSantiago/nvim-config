@@ -141,6 +141,7 @@ local plugins = Array({
 
 	setup('dev.vimux'), -- Terminal tmux runner
 	setup('dev.vimux'), -- Terminal tmux runner
+	setup('dev.tern-terminal'), -- Terminal Tern runner
 
 	-- testes
 	setup('dev.kulala'), -- REST-Client

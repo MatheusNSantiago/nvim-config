@@ -7,6 +7,7 @@ function M.setup()
     'preservim/vimux',
     lazy = false,
     enabled = not U.is_wsl(),
+    cond = vim.env.TMUX ~= nil,
     keys = {
       { '<A-i>',      function() M.toggle('v', '30%') end, mode = { 'n', 'i', 'x' },                      desc = 'vimux: toggle runner horizontal' },
       { '<A-v>',      function() M.toggle('h', '25%') end, mode = { 'n', 'i', 'x' },                      desc = 'vimux: toggle runner vertical' },

@@ -4,6 +4,7 @@ function M.setup()
 	return {
 		'aserowy/tmux.nvim',
 		event = 'VeryLazy',
+		cond = vim.env.TMUX ~= nil,
 		config = M.config,
 	}
 end
