@@ -13,12 +13,17 @@ function M.config()
   local lint = require('lint')
   -- local configs = vim.g.vim_dir .. '/lua/lsp/linter-config/'
 
-  lint.linters_by_ft = {
-    html = { 'htmlhint' },
-    json = { 'jsonlint' },
-  }
-  -- local add_args = function(linter, args) vim.list_extend(lint.linters[linter].args, args) end
-  -- add_args('ruff', { '--config', configs .. '/ruff.toml' })
+	lint.linters_by_ft = {
+		javascript = { 'eslint_d', 'oxlint' },
+		typescript = { 'eslint_d', 'oxlint' },
+		javascriptreact = { 'eslint_d' },
+		typescriptreact = { 'eslint_d' },
+		html = { 'htmlhint', 'eslint_d' },
+		json = { 'jsonlint' },
+	}
+	table.insert(lint.linters.eslint_d.args, 1, '--no-warn-ignored')
+	-- local add_args = function(linter, args) vim.list_extend(lint.linters[linter].args, args) end
+	-- add_args('ruff', { '--config', configs .. '/ruff.toml' })
 
   utils.api.augroup('nvim-lint-augroup', {
     event = { 'BufEnter', 'LspAttach', 'BufReadPost', 'BufWritePost', 'InsertLeave', 'CursorHold', 'TextChanged' },
