@@ -18,6 +18,10 @@ function M.setup()
 			vim.g.lean_config = { -- see the manual for full configuration options
 				mappings = true,
 			}
+			-- leanls é ligado pelo lean.nvim (vim.lsp.enable), fora do lsp.setup; sem isso gd/gr/gf não existem
+			vim.lsp.config('leanls', {
+				on_attach = function(client, bufnr) require('lsp').common_on_attach(client, bufnr) end,
+			})
 		end,
 	}
 end
