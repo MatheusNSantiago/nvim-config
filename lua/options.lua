@@ -7,6 +7,7 @@ opt.encoding = 'utf-8'
 opt.showmatch = true -- show matching brackets.
 o.completeopt = 'menu,menuone,popup,fuzzy'
 opt.pumheight = 10 -- Maximum number of items to show in the popup menu
+o.winborder = 'single' -- borda padrão nos floats (hover do lean.nvim, vim.lsp.buf.hover etc.)
 o.shell = "zsh"
 
 -- opt.mouse = ""      -- disabilita o mouse

@@ -187,6 +187,7 @@ local plugins = Array({
 
 	-- Rust
 	setup('dev.rust'),
+	setup('dev.lean'),
 
 	--  ╭──────────────────────────────────────────────────────────╮
 	--  │                          Debug                           │

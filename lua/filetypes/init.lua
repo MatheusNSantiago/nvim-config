@@ -18,6 +18,7 @@ local settings_map = {
   ['java'] = lazy_require('filetypes.java'),
   ['markdown'] = lazy_require('filetypes.markdown'),
   ['rust'] = lazy_require('filetypes.rust'),
+  ['lean'] = lazy_require('filetypes.lean'),
   --  ╾───────────────────────────────────────────────────────────────────────────────────╼
   ['foo'] = lazy_require('cobol-foo'),
   ['trexx'] = lazy_require('filetypes.trexx'),

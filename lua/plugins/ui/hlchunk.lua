@@ -47,6 +47,7 @@ function M.config()
 				text = true,
 				markdown = true,
         cobol=true,
+				lean = true, -- docstrings com arte ASCII indentada viram uma parede de guias
 			},
 		},
 		line_num = {
